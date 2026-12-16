@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+body {
+  @apply bg-page font-sans text-ink antialiased;
+  background-image:
+    radial-gradient(900px 500px at 8% -5%, rgba(169, 201, 232, 0.45), transparent 60%),
+    radial-gradient(800px 500px at 100% 20%, rgba(220, 241, 255, 0.8), transparent 60%);
+  background-attachment: fixed;
+}
+::selection { background: #A9C9E8; color: #0F2A6B; }
+
+:focus-visible { outline: 3px solid #1B3F9B; outline-offset: 3px; border-radius: 8px; }
+
+@layer components {
+  .card { @apply rounded-card border border-line bg-white shadow-soft; }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-display text-sm font-semibold transition duration-200;
+  }
+  .btn-primary { @apply bg-royal text-white hover:bg-navy hover:-translate-y-0.5 hover:shadow-lift; }
+  .btn-ghost { @apply border border-royal/25 bg-white/70 text-navy hover:bg-white hover:border-royal; }
+  .container-x { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+}
+
+/* Twinkle for the little sparkles (disabled for reduced-motion users below) */
+@keyframes twinkle { 0%, 100% { opacity: 1; transform: scale(1) } 50% { opacity: .45; transform: scale(.82) } }
+.twinkle { animation: twinkle 3.6s ease-in-out infinite; transform-origin: center; }
+
+/* Softly floating device art */
+@keyframes floaty { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
+.floaty { animation: floaty 6s ease-in-out infinite; }
+
+.hero-word {
+  font-size: clamp(2.8rem, 19vw, 13rem);
+  line-height: 0.85;
+  letter-spacing: -0.01em;
+}
+
+.hero-script {
+  font-size: clamp(2.4rem, 10vw, 8rem);
+  font-weight: 500;
+  text-shadow: 0 3px 20px rgba(15, 42, 107, 0.8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+
+/* One orchestrated moment: the script name is "written" across the hero once on load */
+@keyframes wipe { from { clip-path: inset(-20% 100% -20% 0) } to { clip-path: inset(-20% -5% -20% -5%) } }
+.wipe { animation: wipe 1.3s 0.25s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
