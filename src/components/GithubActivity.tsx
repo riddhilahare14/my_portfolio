@@ -20,12 +20,13 @@ export async function GithubActivity() {
           <div id="gh-title"><SectionTitle>GitHub Activity</SectionTitle></div>
           <a href={profile.github.url} target="_blank" rel="noopener noreferrer" className="btn btn-ghost"><GithubIcon className="h-4 w-4" /> @{profile.github.username}</a>
         </div>
-        <div className="mt-8 grid gap-5 lg:grid-cols-[1.4fr_1fr]">
-          <div className="card p-6">
+        {/* <div className="mt-8 grid gap-5 lg:grid-cols-[1.4fr_1fr]"> */}
+        <div className="mt-6 grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-[1.4fr_1fr] lg:gap-5">
+          <div className="card min-w-0 p-4 sm:p-6">
             {contrib ? (
               <>
                 <p className="font-display text-lg font-bold text-navy">{contrib.total.toLocaleString()} contributions in the last year</p>
-                <div className="mt-5 overflow-x-auto pb-2" role="img" aria-label={`GitHub contribution calendar, ${contrib.total} contributions in the last year`}>
+                {/* <div className="mt-5 overflow-x-auto pb-2" role="img" aria-label={`GitHub contribution calendar, ${contrib.total} contributions in the last year`}>
                   <div className="flex w-max gap-[3px]">
                     {contrib.weeks.map((w, i) => (
                       <div key={i} className="flex flex-col gap-[3px]">
@@ -35,7 +36,32 @@ export async function GithubActivity() {
                       </div>
                     ))}
                   </div>
+                </div> */}
+
+                <div
+                  className="mt-5 w-full"
+                  role="img"
+                  aria-label={`GitHub contribution calendar, ${contrib.total} contributions in the last year`}
+                >
+                  <div className="flex w-full gap-[2px]">
+                    {contrib.weeks.map((w, i) => (
+                      <div key={i} className="flex min-w-0 flex-1 flex-col gap-[2px]">
+                        {w.map((d, j) => (
+                          <span
+                            key={j}
+                            title={d.date ? `${d.date}` : undefined}
+                            className={`aspect-square w-full rounded-[2px] ${
+                              d.level < 0
+                                ? "opacity-0"
+                                : LEVELS[Math.min(d.level, 4)]
+                            }`}
+                          />
+                        ))}
+                      </div>
+                    ))}
+                  </div>
                 </div>
+
                 <div className="mt-3 flex items-center justify-end gap-1.5 text-xs text-muted">Less {LEVELS.map((l) => <span key={l} className={`h-[11px] w-[11px] rounded-[3px] ${l}`} />)} More</div>
               </>
             ) : (
@@ -49,8 +75,8 @@ export async function GithubActivity() {
               </div>
             )}
           </div>
-          <div className="card p-6">
-            <h3 className="font-display text-lg font-bold text-navy">Selected repositories</h3>
+          <div className="card min-w-0 p-4 sm:p-6">
+            <h3 className="font-display text-lg font-bold text-navy">Most Recent repositories</h3>
             <ul className="mt-4 grid gap-3">
               {list.map((r) => (
                 <li key={r.url}>
